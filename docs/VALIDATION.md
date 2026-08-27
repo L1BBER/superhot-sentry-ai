@@ -19,3 +19,8 @@ Checked on 2026-08-27 against the supplied v5.3.0 source snapshot.
 - Gameplay completion rate, perception accuracy, timing accuracy, or learning improvements against an independent benchmark.
 
 The supplied `TEST_REPORT_5.3.0.txt` is historical documentation from the archive, not evidence of additional checks performed during this import. A pattern-based scan is not a full security audit.
+
+## Public source-only export
+
+Rechecked on 2026-08-27 without reference/ or models/: v461, v480, v500, v510, v520, and v530 passed. Suites v460 and v490 require the omitted weapons manifest; v470 reports missing OCR trained data. These three suites do not pass in the public export. The original full local package passed all nine suites. No GUI or live-game validation was performed.
+
