@@ -1,0 +1,54 @@
+SUPERHOT Sentry AI 5.3.0 — TEST REPORT
+
+BUILD SCOPE
+- Feature: separate Active Game Time Tracker for speed optimisation.
+- Configuration schema: 47.
+- Root package and payload package tested independently.
+
+PROFILE TESTS
+Root package:
+- v4.6.0 Held Weapon Watchdog: 22/22
+- v4.6.1 Fist Combo Controller: 24/24
+- v4.7.0 Hotswitch + Campaign State Machine: 35/35
+- v4.8.0 Enemy Status Tracker: 33/33
+- v4.9.0 Enemy Weapon State Tracker: 44/44
+- v5.0.0 dedicated weapon profiles: 44/44
+- v5.1.0 Bullet Interaction Planner: 42/42
+- v5.2.0 Level Identification + per-level routes: 36/36
+- v5.3.0 Active Game Time: 49/49
+- ROOT TOTAL: 329/329
+
+Payload package:
+- The same nine suites were run from payload/.
+- PAYLOAD TOTAL: 329/329
+
+COMBINED SPECIALISED CHECKS: 658/658
+
+V5.3.0 COVERAGE
+- Idle baseline versus translation, camera, attack and visual-motion time flow.
+- Duplicate-frame idempotence.
+- Campaign/terminal pause exclusion.
+- Atomic state persistence and JSONL diagnostics.
+- Dual-clock SafeSpeedObjective migration and bonuses.
+- Active-time records in per-level route memory.
+- RL feature-vector expansion and backward-compatible policy resizing.
+- Active-time continuous reward cost.
+- Champion/challenger active-time benchmark metrics.
+- HUD and experience-metadata integration.
+- Configuration migration from schema 46 to 47.
+
+STATIC / PACKAGE VALIDATION
+- Root superhot_sentry package compiles.
+- Payload superhot_sentry package compiles.
+- configs/default.yaml and all three profiles load with schema 47.
+- 14 key root/payload files match by SHA-256.
+- No nested payload directory.
+
+DEPENDENCY VALIDATION LIMITATION
+- Linux build environment has numpy, OpenCV, PyYAML and pytesseract.
+- Windows-only/runtime GUI-input dependencies mss, pynput and PySide6 are not installed here.
+- START_BOT.bat/bootstrap.ps1 installs and validates those dependencies on Windows.
+- Therefore live screen capture, SendInput, overlay rendering and exact in-game time calibration require a Windows SUPERHOT run.
+
+EXCLUDED
+- Historical monolithic tools/test_v3.py was not included. It has previously taken excessively long or stalled.
